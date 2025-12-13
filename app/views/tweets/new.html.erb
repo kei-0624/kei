@@ -1,0 +1,30 @@
+<h1>(自分の題名)</h1>
+<h3>新規投稿ページ</h3>
+
+<%= form_for @tweet do |f| %>
+
+  <!-- データ型stringの入力フォーム -->
+  <div class="field">
+    <%= f.label :movie %>
+    <%= f.text_field :movie, size: 30 %>
+  </div>
+
+  <!-- データ型textの入力フォーム -->
+  <div class="field">
+    <%= f.label :content %>
+    <%= f.text_area :content, size: "30x2" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :youtube_url %>
+    <%= f.text_field :youtube_url, size: 140 %>
+  </div>
+  <div class="field">
+    <%= f.label :image %>
+    <%= f.file_field :image %>
+  </div>
+  <%= f.submit "投稿する" %>
+
+<% end %>
+
+<%= link_to "一覧に戻る", tweets_path %>

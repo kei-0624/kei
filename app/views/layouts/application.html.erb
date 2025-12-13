@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <header>
+  <header data-turbo="false">
+    <h1>GeekTwitter</h1>
+    <div class="header-list">
+      <ul>
+        <% if user_signed_in? %>
+          <li><%= button_to 'ログアウト', destroy_user_session_path, method: :delete %></li>
+          <li><%= link_to "一覧ページ", tweets_path %></li>
+          <li><%= link_to "新規投稿へ", new_tweet_path %></li>
+          <li><%= link_to "診断する", new_nap_path %></li>
+        <% else %>
+          <li><%= link_to "新規登録", new_user_registration_path %></li>
+          <li><%= link_to "ログイン", new_user_session_path %></li>
+          <li><%= link_to "一覧ページ", tweets_path %></li>
+          <li><%= link_to "新規投稿へ", new_tweet_path %></li>
+          <li><%= link_to "診断する", new_nap_path %></li>
+        <% end %>
+      </ul>
+    </div>
+  </header>
+  <body>
+    <%= yield %>
+  </body>
+</html>
